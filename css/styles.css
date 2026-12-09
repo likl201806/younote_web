@@ -710,8 +710,8 @@ h3 {
 }
 
 .fade-in {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 560ms ease, transform 560ms ease;
 }
 
@@ -825,4 +825,33 @@ h3 {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* YouNotes GEO homepage sections */
+.hero-screenshot {
+  width: min(100%, 420px);
+  max-height: 620px;
+  object-fit: contain;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.hero-proof { margin-top: var(--spacing-md); color: var(--text-secondary); font-size: .9rem; }
+.answer-section, .faq-section { background: var(--bg-secondary); }
+.answer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-md); }
+.answer-item { display: grid; align-content: start; gap: 8px; padding: var(--spacing-lg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-tertiary); }
+.answer-item strong { font-size: 1rem; }
+.answer-item span { color: var(--text-secondary); }
+.workflow { background: var(--bg-secondary); }
+.workflow-steps { display: grid; gap: var(--spacing-md); }
+.workflow-steps > div { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md) var(--spacing-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-tertiary); font-weight: 650; }
+.workflow-steps b { color: var(--primary); font-variant-numeric: tabular-nums; }
+.faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }
+.faq-grid details { padding: var(--spacing-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-tertiary); }
+.faq-grid summary { color: var(--text-primary); font-weight: 700; cursor: pointer; }
+.faq-grid details p { margin-top: 12px; color: var(--text-secondary); }
+@media (max-width: 900px) { .answer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .faq-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .fade-in { opacity: 1; transform: none; }
 }
